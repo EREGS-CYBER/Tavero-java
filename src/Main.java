@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 import java.util.ArrayList;
 
@@ -7,15 +6,17 @@ public class Main {
 
         Scanner input = new Scanner(System.in);
 
-        ArrayList<Product> products = new ArrayList<>();
+        ArrayList<Product> products = DataManager.loadProducts();
+        if (products.isEmpty()) {
 
-        Product rice = new Product("Rice", "Food", 45000, 20);
-        Product milk = new Product("Milk", "Dairy", 2500, 7);
-        Product bread = new Product("Bread", "Bakery", 1800, 15);
+            Product rice = new Product("Rice", "Food", 45000, 20);
+            Product milk = new Product("Milk", "Dairy", 2500, 7);
+            Product bread = new Product("Bread", "Bakery", 1800, 15);
 
-        products.add(rice);
-        products.add(milk);
-        products.add(bread);
+            products.add(rice);
+            products.add(milk);
+            products.add(bread);
+        }
 
         boolean running = true;
 
@@ -230,10 +231,12 @@ public class Main {
                 }
 
                 Product newProduct = new Product(name, category, price, quantity);
-
                 products.add(newProduct);
 
+                DataManager.saveProducts(products);
+
                 System.out.println("Product added successfully!");
+
             }
 
             // OPTION 4: SELL A PRODUCT
@@ -290,6 +293,7 @@ public class Main {
                     }
 
                     selectedProduct.sellProduct(amount);
+                    DataManager.saveProducts(products);
                 }
             }
 
@@ -344,6 +348,7 @@ public class Main {
                     }
 
                     selectedProduct.restockProduct(amount);
+                    DataManager.saveProducts(products);
                 }
             }
 
@@ -370,10 +375,10 @@ public class Main {
 
             // OPTION 7: EXIT
             if (choice == 7) {
+                DataManager.saveProducts(products);
                 running = false;
                 System.out.println("Thank you for using TAVERO!");
             }
-
             if (choice < 1 || choice > 7) {
                 System.out.println("Invalid menu option! Choose between 1 and 7.");
             }
